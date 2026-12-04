@@ -423,6 +423,7 @@ part of the tree.)
 | `ts-nest` | injectables, controllers, ctor points, token qualifiers |
 | `spring-xml` | `<bean>`/aliases/scans, ctor-arg + property refs, unknown-ref diagnostic siting |
 | `kotlin-beans` | function-form `beans{}` + top-level `val` form with qualifier wiring |
+| `go-workspace-committed` | a committed `go.work` (`use .`) at a Go job root: the planner takes its `use` entries as the workspace, the run uses the file as written (never overwritten), workspace mode with no GOFLAGS refusal; goldens `dump.jsonl`, `scip-status.txt` |
 
 ### 5.4 Invariant, measurement, determinism
 
