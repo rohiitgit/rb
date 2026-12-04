@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026-12-04] Fixture catalog gains go-workspace-committed
+- **Records only, no code change.** The `docs/usage-and-testing.md` fixture catalog named 18 fixtures; the 19th, `go-workspace-committed` (a committed `go.work` at a Go job root, closed 2026-10-27 under `tasks/contract-gowork.md` Part A), had no catalog entry. New row states what the fixture covers from the contract, the e2e assertions and the goldens. `fixtures/README.md` left alone: it stopped at the M6e/M6f-era fixtures and lists neither this one nor the ten other newer ones, so the usage guide's catalog is the living one.
+- Files: `docs/usage-and-testing.md`, `CHANGELOG.md`.
+
 ## [2026-12-04] Records reconciliation: stale todo boxes and a dangling reference
 - **Records only, no code change.** `tasks/todo.md` had nine unchecked boxes; eight are now checked, each with the record that proves it: M3b evaluator pass 2 (`tasks/contract-m3b.md` amendments 21–24), M4a phase 11 and its separate evaluator pass (`tasks/contract-m4a.md` amendment 18), the two M6b phase 5/6 plan lines left standing beside the done records of the same phases (`tasks/contract-m6b.md` amendments 6 and 7), M6g phases 3+ (`tasks/contract-m6g.md` amendment 11), M6h (`tasks/contract-m6h.md` amendment 7) and M9a evaluator pass 2 (`tasks/contract-m9a.md` amendment 4). The ninth, M9d's "Recorded in Out of scope, each a next step if wanted", stays unchecked: it is deliberate optional work.
 - **Dangling reference:** `IMPLEMENT.md`'s Phases 2-10 status named `tasks/deferred-next-steps.md`. No commit ever added that file (`1e97559`, which wrote the line, touched 13 files and none of them was it), it is in no ref's history and it is not on disk, so the sentence now says the notes were never written instead of pointing at them.
