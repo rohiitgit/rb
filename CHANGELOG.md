@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026-12-04] Records reconciliation: stale todo boxes and a dangling reference
+- **Records only, no code change.** `tasks/todo.md` had nine unchecked boxes; eight are now checked, each with the record that proves it: M3b evaluator pass 2 (`tasks/contract-m3b.md` amendments 21–24), M4a phase 11 and its separate evaluator pass (`tasks/contract-m4a.md` amendment 18), the two M6b phase 5/6 plan lines left standing beside the done records of the same phases (`tasks/contract-m6b.md` amendments 6 and 7), M6g phases 3+ (`tasks/contract-m6g.md` amendment 11), M6h (`tasks/contract-m6h.md` amendment 7) and M9a evaluator pass 2 (`tasks/contract-m9a.md` amendment 4). The ninth, M9d's "Recorded in Out of scope, each a next step if wanted", stays unchecked: it is deliberate optional work.
+- **Dangling reference:** `IMPLEMENT.md`'s Phases 2-10 status named `tasks/deferred-next-steps.md`. No commit ever added that file (`1e97559`, which wrote the line, touched 13 files and none of them was it), it is in no ref's history and it is not on disk, so the sentence now says the notes were never written instead of pointing at them.
+- Files: `tasks/todo.md`, `IMPLEMENT.md`, `tasks/lessons.md`, `CHANGELOG.md`, `README.md`.
+
 ## [2026-10-28] Phases 2-10 per-phase hardening (separate goals, separate proofs)
 - **Phase 2:** new `rb events apply --repo --path`: diffs live commit vs HEAD via git manifests, records `commit.created` + `file.changed`, reports per-blob facts-cache skip/extract (`cached_blobs`, `partition_cached` in `rb-ops`, tested). Live proof on scratch repo: 1 file changed, up-to-date is a no-op.
 - **Phase 3:** new `rb decisions import` (ADR markdown: `# Title` + `Reason:/Date:/Source:/Author:` fields; `parse_adr` tested, skips heading-less files). `why` stopword widening so author-seeking queries list instead of empty.
