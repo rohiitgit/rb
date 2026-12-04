@@ -997,7 +997,7 @@ This file traces decisions from conversation to code. The design lives in `docs/
 - **Decided:** Phase 1 needed no rebuild (four stop-questions already deterministic). Phases 2-10 built as planned: one migration, one pure-logic crate, store SQL, CLI handlers. No LLM, no embeddings, no new server surface.
 - **Built:** `0009_phases.sql`; `rb-ops` (keywords, `incremental_changed`, event kinds, decision scoring, `route_task`, `security_scan`, `cost_check`, `plan_from_context`, `render_feature`); `rb-store/src/phases.rs` (event/decision/deployment/incident/feature CRUD + search); `rb-cli/src/phases.rs` + 11 new commands; `rb ide export` static viewer (gitignored under `var/`).
 - **Verification:** rb-ops 9, rb-store 85 + 24 db, rb-cli 49; fmt + clippy clean; stub scan clean; every command exercised live (t_phases/t_demo repos, cleaned up after).
-- **Status:** closed. Remaining: the deferred notes in `tasks/deferred-next-steps.md` (untouched).
+- **Status:** closed. Remaining: none recorded; the deferred notes this entry named (`tasks/deferred-next-steps.md`) were never written to the repo.
 
 ## Phases 2-10 per-phase goals — each planned, built, and proven separately (2026-10-28)
 

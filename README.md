@@ -339,11 +339,13 @@ troubleshooting) is [docs/usage-and-testing.md](docs/usage-and-testing.md).
 | `crates/rb-indexer` | the pipeline (structure → syntax → manifests → SCIP → join → endpoints → DI/RTA/orphans → snapshot) + `rb check` rules |
 | `crates/rb-store`, `rb-api`, `rb-server` | publish/retention/gc, AGE projection, queries + walks; shared request layer; loopback HTTP server |
 | `crates/rb-cli` | the `rb` binary; `tests/e2e.rs`, `tests/api.rs`, `tests/golden/` |
+| `crates/rb-bench` | accuracy benchmark: `rb dump` reader, location identity, scoring, scoreboard, gate, render (`rb-bench compare`) |
+| `crates/rb-ops` | phases 2-9 pure logic (keywords, incremental diff, decision scoring, routing, security + cost checkers, feature render) |
 | `docker/`, `migrations/` | SCIP + egress images; embedded SQL schema |
-| `fixtures/` | 18 golden fixture repos (see the testing guide for the catalog) |
+| `fixtures/` | 19 golden fixture repos (see the testing guide for the catalog) |
 | `tasks/`, `docs/`, `var/` | contracts, evaluations, lessons; design doc; per-milestone scripts/logs/evidence (gitignored scratch) |
 
-**Status: M0–M9d (M9a and M9b closed 2026-10-16; M9c closed 2026-10-17; M9d closed 2026-10-21).** M0–M6l built the tool (foundations → structure → syntax →
+**Status: M0–M9d plus follow-ups (M9a and M9b closed 2026-10-16; M9c closed 2026-10-17; M9d closed 2026-10-21; B15, D12-lazy, pip envs and committed `go.work` / JDK 25 closed 2026-10-27; Phases 2-10 closed 2026-10-28).** M0–M6l built the tool (foundations → structure → syntax →
 SQL/ORM → resolution → SCIP → endpoints → DI → scale/API → SCIP/topology/rules
 breadth → Kotlin/C# → DI breadth → DI recall → XML siting). M7a–M7j fixed
 what a stress campaign over 18 fixtures and 13 public repositories found
@@ -363,5 +365,5 @@ package since it was built), adds Tier B recall for Go receivers, TypeScript
 tsconfig `paths` and default imports, and Python `super()`, star imports and
 the MRO, and joins calls between a repository's Go modules as `synthetic`
 `scip` edges (their gain in SCIP agreement precision is the reference
-gaining those joins; recall rose from 62 % to 96 %). Detail per milestone: `CHANGELOG.md`,
+gaining those joins; recall rose from 62 % to 96 %). M9d fixes ten failed or absent SCIP jobs of M9c's record (nestjs, fastapi, spring_boot, adservice, sharedchannel-test and five absent Python roots became ten `ok` jobs; four targets scored for the first time) and `rb check`'s 480.8 → 24.9 ms (`jit = off`, C16 waived by the user). Detail per milestone: `CHANGELOG.md`,
 `IMPLEMENT.md`, contracts in `tasks/`.
